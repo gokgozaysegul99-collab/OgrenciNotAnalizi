@@ -95,3 +95,47 @@ class Program
             Console.WriteLine("Öğrenci eklendi.");
         }
     }
+
+    // Vizenin %40'ı ile finalin %60'ını toplayarak dönem sonu ortalamasını bulan metot
+    static int OrtalamaHesapla(int vize, int final)
+    {
+        return (vize * 40 + final * 60) / 100; // Tam sayı bölmesi olduğu için küsurat atılır
+    }
+
+    // Hesaplanan ortalamaya ve final baraj notuna göre harf karşılığını döndüren metot
+    static string HarfNotuBul(int ortalama, int final)
+    {
+        // Ortalama 50'nin altındaysa VEYA final notu 50 barajının altındaysa öğrenci doğrudan kalır (FF)
+        if (ortalama < 50 || final < 50)
+        {
+            return "FF";
+        }
+        else if (ortalama >= 90)
+        {
+            return "AA";
+        }
+        else if (ortalama >= 80)
+        {
+            return "BA";
+        }
+        else if (ortalama >= 70)
+        {
+            return "BB";
+        }
+        else if (ortalama >= 65)
+        {
+            return "CB";
+        }
+        else if (ortalama >= 60)
+        {
+            return "CC";
+        }
+        else if (ortalama >= 55)
+        {
+            return "DC";
+        }
+        else
+        {
+            return "DD";
+        }
+    }
