@@ -139,3 +139,60 @@ class Program
             return "DD";
         }
     }
+
+    // Parametre olarak aldığı indeksteki (i) tek bir öğrencinin tüm bilgilerini ekrana yazdırır
+    static void OgrenciYazdir(int i)
+    {
+        int ortalama = OrtalamaHesapla(vizeler[i], finaller[i]);
+        string harf = HarfNotuBul(ortalama, finaller[i]);
+        string durum = "Geçti"; // Varsayılan durum "Geçti" olarak kabul edilir
+
+        // Eğer harf notu FF ise öğrencinin durumu "Kaldı" olarak güncellenir
+        if (harf == "FF")
+        {
+            durum = "Kaldı";
+        }
+
+        // Öğrencinin tüm bilgilerini tek satırda birleştirerek konsola yazar
+        Console.WriteLine(adlar[i] + " | Vize: " + vizeler[i] + " | Final: " + finaller[i] +
+                          " | Ortalama: " + ortalama + " | Harf: " + harf + " | " + durum);
+    }
+
+    // Sisteme kayıtlı olan tüm öğrencileri baştan sona listeleyen metot
+    static void OgrencileriListele()
+    {
+        if (ogrenciSayisi == 0)
+        {
+            Console.WriteLine("Henüz öğrenci eklenmedi.");
+        }
+
+        // 0'dan başlayarak kayıtlı öğrenci sayısına kadar tüm kayıtları tek tek yazdırır
+        for (int i = 0; i < ogrenciSayisi; i++)
+        {
+            OgrenciYazdir(i);
+        }
+    }
+
+    // Kullanıcının girdiği tam ad ve soyada göre dizide arama yapan metot
+    static void OgrenciAra()
+    {
+        Console.Write("Aranacak ad soyad: ");
+        string aranan = Console.ReadLine();
+        int bulunan = 0; // Eşleşen kayıt sayısını tutan sayaç
+
+        for (int i = 0; i < ogrenciSayisi; i++)
+        {
+            // Dizideki isim ile aranan isim birebir eşleşirse öğrenci bilgilerini yazdırır
+            if (adlar[i] == aranan)
+            {
+                OgrenciYazdir(i);
+                bulunan++;
+            }
+        }
+
+        // Döngü bittiğinde hiç eşleşme bulunamadıysa uyarı mesajı verir
+        if (bulunan == 0)
+        {
+            Console.WriteLine("Öğrenci bulunamadı.");
+        }
+    }
