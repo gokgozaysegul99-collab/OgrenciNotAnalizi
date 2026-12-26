@@ -59,3 +59,39 @@ class Program
         Console.WriteLine("0 - Çıkış");
         Console.Write("Seçiminiz: ");
     }
+
+    // Kullanıcıdan 0 ile 100 arasında geçerli bir not alınana kadar tekrar soran yardımcı metot
+    static int NotAl(string mesaj)
+    {
+        Console.Write(mesaj); // Hangi notun istendiğini (Vize/Final) ekrana yazar
+        int not = Convert.ToInt32(Console.ReadLine());
+
+        // Girilen not 0'dan küçük veya 100'den büyük olduğu sürece döngü devam eder
+        while (not < 0 || not > 100)
+        {
+            Console.Write("Not 0-100 arasında olmalı: ");
+            not = Convert.ToInt32(Console.ReadLine());
+        }
+
+        return not; // Geçerli notu çağrıldığı yere geri döndürür
+    }
+
+    // Dizilere yeni bir öğrenci kaydı ekleyen metot
+    static void OgrenciEkle()
+    {
+        // Dizi kapasitesinin (100) dolup dolmadığını kontrol eder
+        if (ogrenciSayisi == 100)
+        {
+            Console.WriteLine("Liste dolu!");
+        }
+        else
+        {
+            Console.Write("Ad Soyad: ");
+            adlar[ogrenciSayisi] = Console.ReadLine(); // Öğrenci adını mevcut boş indekse kaydeder
+            vizeler[ogrenciSayisi] = NotAl("Vize notu: "); // Doğrulamadan geçen vize notunu kaydeder
+            finaller[ogrenciSayisi] = NotAl("Final notu: "); // Doğrulamadan geçen final notunu kaydeder
+            
+            ogrenciSayisi++; // Bir sonraki öğrenci kaydı için sayacı 1 artırır
+            Console.WriteLine("Öğrenci eklendi.");
+        }
+    }
