@@ -8,3 +8,4 @@ BLI 1117 Programlama Temelleri - Ekip Projesi (Konu 2: Öğrenci Ders Notu ve Ba
 
 ## Çalıştırma
 - C# konsol uygulaması (`Program.cs`) Visual Studio veya .NET CLI ile derlenip çalıştırılır.
+-Katkı kontrolü: README ve proje akışı incelendi.
