@@ -196,3 +196,54 @@ class Program
             Console.WriteLine("Öğrenci bulunamadı.");
         }
     }
+
+    // Tüm sınıfın not ortalamasını, geçen/kalan sayısını ve başarı yüzdesini hesaplayan metot
+    static void SinifAnalizi()
+    {
+        // Kayıtlı öğrenci yoksa sıfıra bölme hatasını önlemek için metottan erken çıkılır
+        if (ogrenciSayisi == 0)
+        {
+            Console.WriteLine("Henüz öğrenci eklenmedi.");
+            return;
+        }
+
+        int toplam = 0;      // Sınıf ortalamasını bulmak için tüm ortalamaların toplamını tutar
+        int gecen = 0;       // Dersten geçen öğrenci sayısını tutar
+        int enYuksek = 0;    // En yüksek ortalamayı bulmak için başlangıç değeri (en düşük not 0)
+        int enDusuk = 100;   // En düşük ortalamayı bulmak için başlangıç değeri (en yüksek not 100)
+
+        // Tüm öğrencilerin notlarını tek tek tarayarak istatistikleri günceller
+        for (int i = 0; i < ogrenciSayisi; i++)
+        {
+            int ortalama = OrtalamaHesapla(vizeler[i], finaller[i]);
+            toplam = toplam + ortalama;
+
+            // Harf notu FF değilse geçen öğrenci sayacını 1 artırır
+            if (HarfNotuBul(ortalama, finaller[i]) != "FF")
+            {
+                gecen++;
+            }
+
+            // Mevcut öğrencinin ortalaması en yüksek değerden büyükse günceller
+            if (ortalama > enYuksek)
+            {
+                enYuksek = ortalama;
+            }
+
+            // Mevcut öğrencinin ortalaması en düşük değerden küçükse günceller
+            if (ortalama < enDusuk)
+            {
+                enDusuk = ortalama;
+            }
+        }
+
+        // Hesaplanan tüm sınıf istatistiklerini ekrana raporlar
+        Console.WriteLine("Öğrenci sayısı: " + ogrenciSayisi);
+        Console.WriteLine("Sınıf ortalaması: " + toplam / ogrenciSayisi);
+        Console.WriteLine("En yüksek ortalama: " + enYuksek);
+        Console.WriteLine("En düşük ortalama: " + enDusuk);
+        Console.WriteLine("Geçen sayısı: " + gecen);
+        Console.WriteLine("Kalan sayısı: " + (ogrenciSayisi - gecen));
+        Console.WriteLine("Başarı yüzdesi: %" + gecen * 100 / ogrenciSayisi);
+    }
+} // Program sınıfının sonu
